@@ -1,0 +1,24 @@
+....................F............................................        [100%]
+=================================== FAILURES ===================================
+_____________ test_invalid_transition_changes_nothing[ship-cancel] _____________
+
+shop = <bookstore.orders.Bookstore object at 0x7f658d1c3890>, first = 'ship'
+second = 'cancel'
+
+    @pytest.mark.parametrize('first, second', [
+        ('ship', 'ship'),
+        ('ship', 'cancel'),
+        ('cancel', 'ship'),
+        ('cancel', 'cancel'),
+    ])
+    def test_invalid_transition_changes_nothing(shop, first, second):
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:102: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_invalid_transition_changes_nothing[ship-cancel]
+1 failed, 64 passed in 0.04s

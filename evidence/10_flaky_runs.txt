@@ -1,0 +1,22 @@
+== demo_before.py
+run  1 seed=0 FAIL  order: test_place_order -> test_initial_stock
+run  2 seed=1 PASS  order: test_initial_stock -> test_place_order
+run  3 seed=2 PASS  order: test_initial_stock -> test_place_order
+run  4 seed=3 PASS  order: test_initial_stock -> test_place_order
+run  5 seed=4 PASS  order: test_initial_stock -> test_place_order
+run  6 seed=5 FAIL  order: test_place_order -> test_initial_stock
+run  7 seed=6 PASS  order: test_initial_stock -> test_place_order
+run  8 seed=7 FAIL  order: test_place_order -> test_initial_stock
+run  9 seed=8 PASS  order: test_initial_stock -> test_place_order
+run 10 seed=9 FAIL  order: test_place_order -> test_initial_stock
+== demo_after.py
+run  1 seed=0 PASS  order: test_place_order -> test_initial_stock
+run  2 seed=1 PASS  order: test_initial_stock -> test_place_order
+run  3 seed=2 PASS  order: test_initial_stock -> test_place_order
+run  4 seed=3 PASS  order: test_initial_stock -> test_place_order
+run  5 seed=4 PASS  order: test_initial_stock -> test_place_order
+run  6 seed=5 PASS  order: test_place_order -> test_initial_stock
+run  7 seed=6 PASS  order: test_initial_stock -> test_place_order
+run  8 seed=7 PASS  order: test_place_order -> test_initial_stock
+run  9 seed=8 PASS  order: test_initial_stock -> test_place_order
+run 10 seed=9 PASS  order: test_place_order -> test_initial_stock

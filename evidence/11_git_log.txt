@@ -1,0 +1,11 @@
+16c8487 Initial commit: original starter code
+e59c218 Add tests derived from partitions, decision tables and state table
+aae255a Fix wrong expected total in a test (oracle arithmetic error)
+99e8cb7 Fix D1: premium 15% applies at exactly 10000
+080e043 Fix D2: allow ordering exactly the available stock
+69cdd54 Fix D3: only PLACED orders can be cancelled
+6f67a1e Add mutation runner, flaky-test demo, evidence and README
+cc298c8 Add tests for placing an existing ID in terminal states
+7447950 Update evidence to the final 67-test suite
+edbc742 Document mutation classifications and scores
+e9c240e Update git log evidence

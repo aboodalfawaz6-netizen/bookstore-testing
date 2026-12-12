@@ -1,0 +1,77 @@
+..F.............F...F............................................        [100%]
+=================================== FAILURES ===================================
+______________________ test_valid_quantity_is_accepted[5] ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc11ba5b830>, quantity = 5
+
+    @pytest.mark.parametrize('quantity', [1, 4, 5])
+    def test_valid_quantity_is_accepted(shop, quantity):
+>       shop.place('O1', 'A', quantity, 2000)
+
+tests/test_orders.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc11ba5b830>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 2000, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+____________________ test_no_order_possible_with_zero_stock ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc11b7ffbf0>
+
+    def test_no_order_possible_with_zero_stock(shop):
+>       shop.place('O1', 'B', 3, 100)
+
+tests/test_orders.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x7fc11b7ffbf0>, order_id = 'O1'
+sku = 'B', quantity = 3, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+_____________ test_invalid_transition_changes_nothing[ship-cancel] _____________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc11b7fcf80>, first = 'ship'
+second = 'cancel'
+
+    @pytest.mark.parametrize('first, second', [
+        ('ship', 'ship'),
+        ('ship', 'cancel'),
+        ('cancel', 'ship'),
+        ('cancel', 'cancel'),
+    ])
+    def test_invalid_transition_changes_nothing(shop, first, second):
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:102: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_valid_quantity_is_accepted[5] - ValueError:...
+FAILED tests/test_orders.py::test_no_order_possible_with_zero_stock - ValueEr...
+FAILED tests/test_orders.py::test_invalid_transition_changes_nothing[ship-cancel]
+3 failed, 62 passed in 0.04s
